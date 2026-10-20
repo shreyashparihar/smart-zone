@@ -1,0 +1,242 @@
+[
+  {
+    "zone": "Airoli",
+    "latitude": 19.158,
+    "longitude": 72.998
+  },
+  {
+    "zone": "Andheri",
+    "latitude": 19.119,
+    "longitude": 72.846
+  },
+  {
+    "zone": "BKC",
+    "latitude": 19.067,
+    "longitude": 72.869
+  },
+  {
+    "zone": "Bandra",
+    "latitude": 19.054,
+    "longitude": 72.84
+  },
+  {
+    "zone": "Bandra Kurla Complex",
+    "latitude": 19.068,
+    "longitude": 72.869
+  },
+  {
+    "zone": "Belapur",
+    "latitude": 19.017,
+    "longitude": 73.039
+  },
+  {
+    "zone": "Bhandup",
+    "latitude": 19.145,
+    "longitude": 72.937
+  },
+  {
+    "zone": "Borivali",
+    "latitude": 19.23,
+    "longitude": 72.856
+  },
+  {
+    "zone": "Byculla",
+    "latitude": 18.978,
+    "longitude": 72.832
+  },
+  {
+    "zone": "Chembur",
+    "latitude": 19.052,
+    "longitude": 72.899
+  },
+  {
+    "zone": "Churchgate",
+    "latitude": 18.932,
+    "longitude": 72.827
+  },
+  {
+    "zone": "Colaba",
+    "latitude": 18.906,
+    "longitude": 72.814
+  },
+  {
+    "zone": "Dadar",
+    "latitude": 19.018,
+    "longitude": 72.843
+  },
+  {
+    "zone": "Dahisar",
+    "latitude": 19.25,
+    "longitude": 72.859
+  },
+  {
+    "zone": "Fort",
+    "latitude": 18.933,
+    "longitude": 72.835
+  },
+  {
+    "zone": "Ghatkopar",
+    "latitude": 19.086,
+    "longitude": 72.908
+  },
+  {
+    "zone": "Girgaon",
+    "latitude": 18.958,
+    "longitude": 72.817
+  },
+  {
+    "zone": "Goregaon",
+    "latitude": 19.166,
+    "longitude": 72.849
+  },
+  {
+    "zone": "Govandi",
+    "latitude": 19.055,
+    "longitude": 72.915
+  },
+  {
+    "zone": "Jogeshwari",
+    "latitude": 19.135,
+    "longitude": 72.848
+  },
+  {
+    "zone": "Kandivali",
+    "latitude": 19.205,
+    "longitude": 72.852
+  },
+  {
+    "zone": "Khar",
+    "latitude": 19.069,
+    "longitude": 72.835
+  },
+  {
+    "zone": "Kurla",
+    "latitude": 19.072,
+    "longitude": 72.879
+  },
+  {
+    "zone": "Kurla East",
+    "latitude": 19.067,
+    "longitude": 72.887
+  },
+  {
+    "zone": "Lower Parel",
+    "latitude": 18.998,
+    "longitude": 72.83
+  },
+  {
+    "zone": "Mahim",
+    "latitude": 19.037,
+    "longitude": 72.842
+  },
+  {
+    "zone": "Malad",
+    "latitude": 19.187,
+    "longitude": 72.848
+  },
+  {
+    "zone": "Mankhurd",
+    "latitude": 19.048,
+    "longitude": 72.932
+  },
+  {
+    "zone": "Marine Lines",
+    "latitude": 18.944,
+    "longitude": 72.823
+  },
+  {
+    "zone": "Matunga",
+    "latitude": 19.027,
+    "longitude": 72.85
+  },
+  {
+    "zone": "Mira Road",
+    "latitude": 19.295,
+    "longitude": 72.854
+  },
+  {
+    "zone": "Mulund",
+    "latitude": 19.172,
+    "longitude": 72.956
+  },
+  {
+    "zone": "Mumbai Central",
+    "latitude": 18.969,
+    "longitude": 72.82
+  },
+  {
+    "zone": "Nalasopara",
+    "latitude": 19.417,
+    "longitude": 72.819
+  },
+  {
+    "zone": "Nerul",
+    "latitude": 19.033,
+    "longitude": 73.019
+  },
+  {
+    "zone": "Powai",
+    "latitude": 19.117,
+    "longitude": 72.906
+  },
+  {
+    "zone": "Sanpada",
+    "latitude": 19.061,
+    "longitude": 73.017
+  },
+  {
+    "zone": "Santacruz",
+    "latitude": 19.081,
+    "longitude": 72.841
+  },
+  {
+    "zone": "Seawoods",
+    "latitude": 19.019,
+    "longitude": 73.018
+  },
+  {
+    "zone": "Sion",
+    "latitude": 19.043,
+    "longitude": 72.862
+  },
+  {
+    "zone": "Thane",
+    "latitude": 19.218,
+    "longitude": 72.978
+  },
+  {
+    "zone": "Vasai",
+    "latitude": 19.362,
+    "longitude": 72.803
+  },
+  {
+    "zone": "Vashi",
+    "latitude": 19.077,
+    "longitude": 72.998
+  },
+  {
+    "zone": "Vikhroli",
+    "latitude": 19.105,
+    "longitude": 72.928
+  },
+  {
+    "zone": "Vile Parle",
+    "latitude": 19.1,
+    "longitude": 72.841
+  },
+  {
+    "zone": "Virar",
+    "latitude": 19.455,
+    "longitude": 72.811
+  },
+  {
+    "zone": "Wadala",
+    "latitude": 19.017,
+    "longitude": 72.858
+  },
+  {
+    "zone": "Worli",
+    "latitude": 19.012,
+    "longitude": 72.817
+  }
+]

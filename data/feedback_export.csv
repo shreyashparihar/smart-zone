@@ -1,0 +1,5 @@
+id,created_at,zone,hour,time_slot_label,reported_ride_count,is_skipped,displayed_demand,displayed_rank,displayed_score
+4,2026-10-13T12:39:09.039271+00:00,Dadar,18,06:00 PM – 07:00 PM,Skip / Did not wait in this zone,1,74,,
+3,2026-10-13T12:38:43.239506+00:00,Dadar,18,06:00 PM – 07:00 PM,2,0,74,,
+2,2026-10-13T12:34:17.441687+00:00,Dadar,18,06:00 PM – 07:00 PM,Skip / Did not wait in this zone,1,74,,
+1,2026-10-13T12:34:02.911905+00:00,Dadar,18,06:00 PM – 07:00 PM,3,0,74,,
