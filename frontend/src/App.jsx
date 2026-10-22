@@ -6,6 +6,7 @@ import DemandMap from './components/DemandMap';
 import RecommendationsList from './components/RecommendationsList';
 import ZoneComparison from './components/ZoneComparison';
 import FeedbackModal from './components/FeedbackModal';
+import { useLanguage } from './i18n';
 
 import {
   HOURLY_TIME_SLOTS,
@@ -20,6 +21,8 @@ import { rankZones } from './services/rankingService';
 import fallbackZonesJson from './data/mockZones.json';
 
 export default function App() {
+  const { t } = useLanguage();
+
   // Dataset state loaded from prepared JSON
   const [datasetPayload, setDatasetPayload] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -173,13 +176,19 @@ export default function App() {
       {/* Loading & Status Alert Bar */}
       {loading && (
         <div style={{ background: '#0284c7', color: '#fff', padding: '6px 16px', fontSize: '0.8rem', textAlign: 'center' }}>
-          Loading prepared Mumbai demand dataset (864 records)...
+          {t('status.loading')}
+        </div>
+      )}
+
+      {loadError && (
+        <div style={{ background: '#b91c1c', color: '#fef2f2', padding: '4px 16px', fontSize: '0.75rem', textAlign: 'center' }}>
+          {loadError}
         </div>
       )}
 
       {!timeSlotInfo.isWithinCoverage && (
         <div style={{ background: '#78350f', color: '#fef3c7', padding: '4px 16px', fontSize: '0.75rem', textAlign: 'center' }}>
-          {timeSlotInfo.message}
+          {t('status.outsideCoverage', { time: `${timeSlotInfo.defaultHour}:00` })}
         </div>
       )}
 
@@ -206,7 +215,6 @@ export default function App() {
             zonesWithData={zonesWithData}
             currentZoneName={selectedZoneName}
             selectedHour={selectedHour}
-            activeSlotLabel={activeSlot.label}
             hourThresholds={hourThresholds}
             onSelectZoneAsStarting={setSelectedZoneName}
             onAddToCompare={handleAddToCompare}
@@ -217,9 +225,9 @@ export default function App() {
         <aside className="sidebar-panel" aria-label="Recommendations and Decision Support">
           <div className="panel-header">
             <div>
-              <h2>Recommended Areas</h2>
+              <h2>{t('recs.title')}</h2>
             </div>
-            <span className="panel-badge">{activeSlot.shortLabel} Slot</span>
+            <span className="panel-badge">{t('timeSlot.slotBadge', { slot: activeSlot.shortLabel })}</span>
           </div>
 
           {/* Stage 5: Recommendations List */}
@@ -247,7 +255,6 @@ export default function App() {
         allZones={availableZones}
         currentZoneName={selectedZoneName}
         selectedHour={selectedHour}
-        selectedSlotLabel={activeSlot.label}
         currentDemand={currentZoneObj?.demand}
       />
     </>

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-
-const RIDE_OPTIONS = ['0', '1', '2', '3', '4', '5+', 'Skip / Did not wait'];
+import { useLanguage } from '../i18n';
 
 export default function FeedbackModal({
   isOpen,
@@ -8,11 +7,11 @@ export default function FeedbackModal({
   allZones,
   currentZoneName,
   selectedHour,
-  selectedSlotLabel,
   currentDemand,
   currentRank,
   currentScore,
 }) {
+  const { t, formatZone, formatSlot } = useLanguage();
   const [waitedZone, setWaitedZone] = useState(currentZoneName);
   const [selectedRideCount, setSelectedRideCount] = useState(null);
   const [submitting, setSubmitting] = useState(false);
@@ -20,18 +19,26 @@ export default function FeedbackModal({
 
   if (!isOpen) return null;
 
+  const rideOptions = ['0', '1', '2', '3', '4', '5+', t('feedback.skipOption')];
+
   const handleSubmit = async (overrideCount = null) => {
     const countToSubmit = overrideCount || selectedRideCount;
     if (!countToSubmit) return;
 
     setSubmitting(true);
-    const isSkipped = countToSubmit.toLowerCase().startsWith('skip');
+    const isSkipped =
+      countToSubmit.toLowerCase().includes('skip') ||
+      countToSubmit.includes('छोड़ें') ||
+      countToSubmit.includes('वगळा') ||
+      countToSubmit.includes('છોડો');
+
+    const canonicalCount = isSkipped ? 'Skip / Did not wait in this zone' : countToSubmit;
 
     const payload = {
       zone: waitedZone || currentZoneName,
       hour: selectedHour,
-      time_slot_label: selectedSlotLabel,
-      reported_ride_count: countToSubmit,
+      time_slot_label: formatSlot(selectedHour),
+      reported_ride_count: canonicalCount,
       displayed_demand: currentDemand || null,
       displayed_rank: currentRank || null,
       displayed_score: currentScore || null,
@@ -48,14 +55,14 @@ export default function FeedbackModal({
       if (res.ok) {
         const data = await res.json();
         setSubmittedMessage({
-          title: isSkipped ? 'Feedback Skipped' : 'Feedback Recorded in SQLite',
+          title: isSkipped ? t('feedback.skippedTitle') : t('feedback.recordedTitle'),
           detail: data.message,
         });
       } else {
         throw new Error(`HTTP ${res.status}`);
       }
     } catch {
-      // Polite offline fallback: save to localStorage so submission is never lost
+      // Offline fallback: save to localStorage so submission is never lost
       try {
         const stored = JSON.parse(localStorage.getItem('smartzone_feedback') || '[]');
         stored.push({ ...payload, created_at: new Date().toISOString(), offline: true });
@@ -64,8 +71,8 @@ export default function FeedbackModal({
         console.warn('Local storage fallback error:', e);
       }
       setSubmittedMessage({
-        title: isSkipped ? 'Feedback Skipped' : 'Feedback Saved (Offline Mode)',
-        detail: 'Saved locally for evaluation. Backend service currently offline.',
+        title: isSkipped ? t('feedback.skippedTitle') : t('feedback.offlineTitle'),
+        detail: t('feedback.offlineDetail'),
       });
     } finally {
       setSubmitting(false);
@@ -85,12 +92,12 @@ export default function FeedbackModal({
     <div className="modal-overlay" role="dialog" aria-modal="true">
       <div className="modal-content">
         <div className="modal-header">
-          <h3>Optional Ride Feedback (Evaluation Only)</h3>
+          <h3>{t('feedback.title')}</h3>
           <button
             type="button"
             className="btn-close"
             onClick={onClose}
-            aria-label="Close dialog"
+            aria-label={t('feedback.close')}
           >
             &times;
           </button>
@@ -115,10 +122,10 @@ export default function FeedbackModal({
           >
             <div style={{ background: 'var(--bg-primary)', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
               <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', marginBottom: '4px' }}>
-                Reporting Time Window:
+                {t('feedback.reportingWindow')}
               </div>
               <div style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: '0.92rem' }}>
-                {selectedSlotLabel} (Hour {selectedHour}:00)
+                {formatSlot(selectedHour)} ({selectedHour}:00)
               </div>
 
               <div style={{ marginTop: '0.6rem' }}>
@@ -126,7 +133,7 @@ export default function FeedbackModal({
                   htmlFor="feedback-zone-select"
                   style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '2px' }}
                 >
-                  Zone where you waited:
+                  {t('feedback.zoneWaited')}
                 </label>
                 <select
                   id="feedback-zone-select"
@@ -144,7 +151,7 @@ export default function FeedbackModal({
                 >
                   {(allZones || []).map((z) => (
                     <option key={z.zone} value={z.zone}>
-                      {z.zone}
+                      {formatZone(z.zone, 'both')}
                     </option>
                   ))}
                 </select>
@@ -161,10 +168,10 @@ export default function FeedbackModal({
                   marginBottom: '0.5rem',
                 }}
               >
-                How many ride requests/trips did you personally receive while in this zone?
+                {t('feedback.ridesQuestion')}
               </label>
               <div className="feedback-options-grid">
-                {RIDE_OPTIONS.map((opt) => (
+                {rideOptions.map((opt) => (
                   <button
                     key={opt}
                     type="button"
@@ -184,7 +191,7 @@ export default function FeedbackModal({
                 onClick={handleSkip}
                 disabled={submitting}
               >
-                Skip / Did not wait here
+                {t('feedback.skipBtn')}
               </button>
               <button
                 type="submit"
@@ -192,7 +199,7 @@ export default function FeedbackModal({
                 disabled={!selectedRideCount || submitting}
                 style={{ opacity: selectedRideCount && !submitting ? 1 : 0.5 }}
               >
-                {submitting ? 'Submitting...' : 'Submit Feedback'}
+                {submitting ? t('feedback.submitting') : t('feedback.submitBtn')}
               </button>
             </div>
           </form>

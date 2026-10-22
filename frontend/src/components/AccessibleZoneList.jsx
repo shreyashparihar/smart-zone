@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useLanguage } from '../i18n';
 
 export default function AccessibleZoneList({
   zonesWithData,
@@ -6,29 +7,38 @@ export default function AccessibleZoneList({
   onSelectStartingZone,
   onAddToCompare,
   selectedHour,
-  hourThresholds,
 }) {
+  const { t, formatZone } = useLanguage();
   const [searchTerm, setSearchTerm] = useState('');
 
-  const filtered = zonesWithData.filter((z) =>
-    z.zone.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const getCategoryShort = (level) => {
+    if (level === 'high') return t('demand.high');
+    if (level === 'medium' || level === 'med') return t('demand.med');
+    return t('demand.low');
+  };
+
+  // Filter zones by English name OR localized script name
+  const filtered = zonesWithData.filter((z) => {
+    const formatted = formatZone(z.zone, 'both').toLowerCase();
+    const query = searchTerm.toLowerCase().trim();
+    return formatted.includes(query) || z.zone.toLowerCase().includes(query);
+  });
 
   return (
     <div className="accessible-zone-list-container" role="region" aria-label="Accessible Zone Demand List">
       <div className="accessible-header">
         <div>
-          <h3>Accessible Zone List View (Hour {selectedHour}:00)</h3>
+          <h3>{t('accessible.title', { hour: selectedHour })}</h3>
           <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
-            High-contrast, screen-reader accessible tabular overview of all 48 Mumbai region zones.
+            {t('accessible.subtitle')}
           </p>
         </div>
         <input
           type="search"
-          placeholder="Filter zones..."
+          placeholder={t('accessible.filterPlaceholder')}
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          aria-label="Filter zones by name"
+          aria-label={t('accessible.filterPlaceholder')}
           className="accessible-search-input"
         />
       </div>
@@ -37,22 +47,24 @@ export default function AccessibleZoneList({
         <table className="accessible-table">
           <thead>
             <tr>
-              <th scope="col">Zone Name</th>
-              <th scope="col">Hour Demand</th>
-              <th scope="col">Demand Category</th>
-              <th scope="col">Approx. Distance</th>
-              <th scope="col">Status / Action</th>
+              <th scope="col">{t('accessible.colZone')}</th>
+              <th scope="col">{t('accessible.colDemand')}</th>
+              <th scope="col">{t('accessible.colCategory')}</th>
+              <th scope="col">{t('accessible.colDistance')}</th>
+              <th scope="col">{t('accessible.colAction')}</th>
             </tr>
           </thead>
           <tbody>
             {filtered.map((z) => {
               const isCurrent = z.zone === currentZoneName;
+              const formattedName = formatZone(z.zone, 'both');
+
               return (
                 <tr key={z.zone} className={isCurrent ? 'row-current-zone' : ''}>
                   <td style={{ fontWeight: 700 }}>
-                    {z.zone}{' '}
+                    {formattedName}{' '}
                     {isCurrent && (
-                      <span className="badge-current-pill">You Are Here</span>
+                      <span className="badge-current-pill">{t('recs.youAreHere')}</span>
                     )}
                   </td>
                   <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 800 }}>
@@ -66,7 +78,7 @@ export default function AccessibleZoneList({
                         fontSize: '0.8rem',
                       }}
                     >
-                      {z.category.label}
+                      {getCategoryShort(z.category.level)}
                     </span>
                   </td>
                   <td style={{ fontFamily: 'var(--font-mono)' }}>
@@ -79,7 +91,7 @@ export default function AccessibleZoneList({
                         className="btn-table-action"
                         onClick={() => onAddToCompare(z)}
                       >
-                        + Compare
+                        {t('recs.addCompare')}
                       </button>
                       {!isCurrent && (
                         <button
@@ -87,7 +99,7 @@ export default function AccessibleZoneList({
                           className="btn-table-action secondary"
                           onClick={() => onSelectStartingZone(z.zone)}
                         >
-                          Set Starting
+                          {t('accessible.setStarting')}
                         </button>
                       )}
                     </div>

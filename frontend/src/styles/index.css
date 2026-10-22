@@ -175,6 +175,68 @@ html, body {
   border-color: var(--border-focus);
 }
 
+/* Multilingual Language Switcher */
+.language-selector-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.language-select-inner {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.2rem 0.5rem 0.2rem 0.6rem;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.language-select-inner:hover,
+.language-select-inner:focus-within {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.15);
+}
+
+.lang-globe-icon {
+  font-size: 0.95rem;
+  margin-right: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  user-select: none;
+}
+
+.language-select {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  padding: 0.25rem 0.2rem;
+}
+
+.language-select option {
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.82rem;
+  padding: 0.4rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
 /* Main Workspace Grid */
 .main-workspace {
   display: grid;

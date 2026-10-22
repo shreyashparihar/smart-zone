@@ -1,5 +1,4 @@
-import React from 'react';
-import { generateTradeOffText } from '../services/rankingService';
+import { useLanguage } from '../i18n';
 
 export default function ZoneComparison({
   zoneA,
@@ -7,27 +6,34 @@ export default function ZoneComparison({
   currentZoneName,
   onClearComparison,
 }) {
+  const { t, formatZone, formatTradeOff } = useLanguage();
+
+  const getCategoryShort = (level) => {
+    if (level === 'high') return t('demand.high');
+    if (level === 'medium' || level === 'med') return t('demand.med');
+    return t('demand.low');
+  };
+
   if (!zoneA && !zoneB) {
     return (
       <div className="comparison-section">
         <div className="comparison-header">
-          <h3>Side-by-Side Zone Comparison</h3>
+          <h3>{t('compare.title')}</h3>
         </div>
         <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-          Select any two zones from the recommendation list or map to compare demand estimates,
-          distance, and realistic trade-offs.
+          {t('compare.emptyHint')}
         </p>
       </div>
     );
   }
 
   const tradeOffSummary =
-    zoneA && zoneB ? generateTradeOffText(zoneA, zoneB, currentZoneName) : null;
+    zoneA && zoneB ? formatTradeOff(zoneA, zoneB, currentZoneName) : null;
 
   return (
     <div className="comparison-section">
       <div className="comparison-header">
-        <h3>Side-by-Side Zone Comparison</h3>
+        <h3>{t('compare.title')}</h3>
         <button
           type="button"
           onClick={onClearComparison}
@@ -40,7 +46,7 @@ export default function ZoneComparison({
             textDecoration: 'underline',
           }}
         >
-          Reset
+          {t('compare.reset')}
         </button>
       </div>
 
@@ -48,30 +54,30 @@ export default function ZoneComparison({
         {/* Zone A */}
         <div className="comp-box">
           <div className="comp-box-header">
-            {zoneA ? zoneA.zone : 'Select Zone 1'}
+            {zoneA ? formatZone(zoneA.zone, 'both') : t('compare.selectZone1')}
           </div>
           {zoneA ? (
             <>
               <div className="comp-row">
-                <span className="comp-row-label">Rank:</span>
+                <span className="comp-row-label">{t('compare.rank')}</span>
                 <span className="comp-row-val" style={{ color: 'var(--border-focus)' }}>
                   #{zoneA.rank || '-'}
                 </span>
               </div>
               <div className="comp-row">
-                <span className="comp-row-label">Demand:</span>
+                <span className="comp-row-label">{t('compare.demand')}</span>
                 <span className="comp-row-val" style={{ color: zoneA.category.color }}>
-                  {zoneA.demand} ({zoneA.category.label.split(' ')[0]})
+                  {zoneA.demand} ({getCategoryShort(zoneA.category.level)})
                 </span>
               </div>
               <div className="comp-row">
-                <span className="comp-row-label">Straight-Line:</span>
+                <span className="comp-row-label">{t('compare.straightLine')}</span>
                 <span className="comp-row-val">{zoneA.distanceKm} km</span>
               </div>
             </>
           ) : (
             <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
-              Choose a zone from list
+              {t('compare.chooseFromList')}
             </div>
           )}
         </div>
@@ -79,30 +85,30 @@ export default function ZoneComparison({
         {/* Zone B */}
         <div className="comp-box">
           <div className="comp-box-header">
-            {zoneB ? zoneB.zone : 'Select Zone 2'}
+            {zoneB ? formatZone(zoneB.zone, 'both') : t('compare.selectZone2')}
           </div>
           {zoneB ? (
             <>
               <div className="comp-row">
-                <span className="comp-row-label">Rank:</span>
+                <span className="comp-row-label">{t('compare.rank')}</span>
                 <span className="comp-row-val" style={{ color: 'var(--border-focus)' }}>
                   #{zoneB.rank || '-'}
                 </span>
               </div>
               <div className="comp-row">
-                <span className="comp-row-label">Demand:</span>
+                <span className="comp-row-label">{t('compare.demand')}</span>
                 <span className="comp-row-val" style={{ color: zoneB.category.color }}>
-                  {zoneB.demand} ({zoneB.category.label.split(' ')[0]})
+                  {zoneB.demand} ({getCategoryShort(zoneB.category.level)})
                 </span>
               </div>
               <div className="comp-row">
-                <span className="comp-row-label">Straight-Line:</span>
+                <span className="comp-row-label">{t('compare.straightLine')}</span>
                 <span className="comp-row-val">{zoneB.distanceKm} km</span>
               </div>
             </>
           ) : (
             <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
-              Choose second zone
+              {t('compare.chooseSecondZone')}
             </div>
           )}
         </div>
@@ -110,7 +116,7 @@ export default function ZoneComparison({
 
       {tradeOffSummary && (
         <div className="tradeoff-banner">
-          <strong>Decision Insight:</strong> {tradeOffSummary}
+          <strong>{t('compare.decisionInsight')}</strong> {tradeOffSummary}
         </div>
       )}
     </div>

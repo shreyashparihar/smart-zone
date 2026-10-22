@@ -2,6 +2,7 @@ import React, { useMemo, useState, useRef, useEffect } from 'react';
 import L from 'leaflet';
 import { MapContainer, TileLayer, CircleMarker, Marker, Popup, Tooltip } from 'react-leaflet';
 import AccessibleZoneList from './AccessibleZoneList';
+import { useLanguage } from '../i18n';
 
 // Geographic center for Greater Mumbai Metropolitan Region
 const MUMBAI_CENTER = [19.076, 72.8777];
@@ -19,11 +20,11 @@ export default function DemandMap({
   zonesWithData,
   currentZoneName,
   selectedHour,
-  activeSlotLabel,
   hourThresholds,
   onSelectZoneAsStarting,
   onAddToCompare,
 }) {
+  const { t, formatZone, formatSlot } = useLanguage();
   const [viewMode, setViewMode] = useState('map'); // 'map' or 'list'
   const [tileError, setTileError] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(false);
@@ -63,7 +64,6 @@ export default function DemandMap({
   // Compute map-render positions with micro-jitter for overlapping BKC vs Bandra Kurla Complex
   const processedZones = useMemo(() => {
     return zonesWithData.map((z) => {
-      // Visual offset strictly for Leaflet rendering layer so both markers are clickable
       let displayLat = z.latitude;
       let displayLon = z.longitude;
       if (z.zone === 'Bandra Kurla Complex') {
@@ -79,6 +79,28 @@ export default function DemandMap({
     });
   }, [zonesWithData]);
 
+  // Localized category label helper
+  const getCategoryInfo = (demand) => {
+    const t1 = hourThresholds?.t1 || 35;
+    const t2 = hourThresholds?.t2 || 55;
+    if (demand >= t2) {
+      return {
+        label: t('demand.high'),
+        desc: t('demand.descHigh', { t2 }),
+      };
+    }
+    if (demand >= t1) {
+      return {
+        label: t('demand.med'),
+        desc: t('demand.descMed', { t1, t2_1: t2 - 1 }),
+      };
+    }
+    return {
+      label: t('demand.low'),
+      desc: t('demand.descLow', { t1 }),
+    };
+  };
+
   return (
     <div
       ref={mapWrapperRef}
@@ -93,7 +115,7 @@ export default function DemandMap({
             onClick={() => setViewMode('map')}
             aria-pressed={viewMode === 'map'}
           >
-            Geographic Map
+            {t('map.viewGeographic')}
           </button>
           <button
             type="button"
@@ -101,22 +123,22 @@ export default function DemandMap({
             onClick={() => setViewMode('list')}
             aria-pressed={viewMode === 'list'}
           >
-            Accessible List View
+            {t('map.viewAccessibleList')}
           </button>
           <button
             type="button"
             className={`btn-view-toggle ${isFullScreen ? 'active' : ''}`}
             onClick={handleToggleFullScreen}
             aria-pressed={isFullScreen}
-            title={isFullScreen ? 'Exit Full Screen' : 'Expand to Full Screen'}
+            title={isFullScreen ? t('map.exitFullScreen') : t('map.fullScreen')}
           >
-            {isFullScreen ? 'Exit Full Screen' : 'Full Screen'}
+            {isFullScreen ? t('map.exitFullScreen') : t('map.fullScreen')}
           </button>
         </div>
 
         <div className="hour-slice-indicator">
-          <span>Time: </span>
-          <strong>{activeSlotLabel || `${selectedHour}:00 – ${(selectedHour + 1) % 24}:00`}</strong>
+          <span>{t('map.timePrefix')}</span>
+          <strong>{formatSlot(selectedHour)}</strong>
         </div>
       </div>
 
@@ -127,13 +149,12 @@ export default function DemandMap({
           onSelectStartingZone={onSelectZoneAsStarting}
           onAddToCompare={onAddToCompare}
           selectedHour={selectedHour}
-          hourThresholds={hourThresholds}
         />
       ) : (
         <>
           {tileError && (
             <div className="tile-error-banner" role="alert">
-              Map tiles are slow or offline. You can switch to the <strong>Accessible List View</strong> anytime.
+              {t('map.tileError')}
             </div>
           )}
 
@@ -153,6 +174,9 @@ export default function DemandMap({
 
             {processedZones.map((z) => {
               const isCurrent = z.isCurrent;
+              const catInfo = getCategoryInfo(z.demand);
+              const displayName = formatZone(z.zone, 'both');
+              const shortName = formatZone(z.zone, 'local');
 
               if (isCurrent) {
                 return (
@@ -162,14 +186,16 @@ export default function DemandMap({
                     icon={googleMapsLocationIcon}
                   >
                     <Tooltip direction="top" offset={[0, -14]} opacity={0.95}>
-                      <span style={{ fontWeight: 700 }}>{z.zone} (You Are Here)</span>: {z.demand} rides (
-                      {z.category.label})
+                      <span style={{ fontWeight: 700 }}>
+                        {shortName} ({t('map.youAreHereShort')})
+                      </span>
+                      : {z.demand} {t('map.rides')} ({catInfo.label})
                     </Tooltip>
 
                     <Popup>
                       <div style={{ color: '#0f172a', minWidth: '190px', padding: '4px' }}>
                         <div style={{ fontWeight: 800, fontSize: '1.05rem', marginBottom: '2px' }}>
-                          {z.zone}
+                          {displayName}
                         </div>
 
                         <div
@@ -184,18 +210,18 @@ export default function DemandMap({
                             marginBottom: '6px',
                           }}
                         >
-                          You Are Here (Current Locality)
+                          {t('map.youAreHere')}
                         </div>
 
                         <div style={{ fontSize: '0.85rem', marginBottom: '4px' }}>
-                          <strong>Estimated Demand:</strong>{' '}
+                          <strong>{t('map.estimatedDemand')}</strong>{' '}
                           <span style={{ color: z.category.color, fontWeight: 800 }}>
-                            {z.demand} rides
+                            {z.demand} {t('map.rides')}
                           </span>
                         </div>
 
                         <div style={{ fontSize: '0.76rem', color: '#475569', marginBottom: '4px' }}>
-                          <strong>Category:</strong> {z.category.label} ({z.category.description})
+                          <strong>{t('map.category')}</strong> {catInfo.label} ({catInfo.desc})
                         </div>
 
                         <button
@@ -214,7 +240,7 @@ export default function DemandMap({
                           }}
                           onClick={() => onAddToCompare(z)}
                         >
-                          Add to Comparison
+                          {t('map.addToCompare')}
                         </button>
                       </div>
                     </Popup>
@@ -235,28 +261,28 @@ export default function DemandMap({
                   }}
                 >
                   <Tooltip direction="top" offset={[0, -10]} opacity={0.95}>
-                    <span style={{ fontWeight: 700 }}>{z.zone}</span>: {z.demand} rides ({z.category.label})
+                    <span style={{ fontWeight: 700 }}>{shortName}</span>: {z.demand} {t('map.rides')} ({catInfo.label})
                   </Tooltip>
 
                   <Popup>
                     <div style={{ color: '#0f172a', minWidth: '190px', padding: '4px' }}>
                       <div style={{ fontWeight: 800, fontSize: '1.05rem', marginBottom: '2px' }}>
-                        {z.zone}
+                        {displayName}
                       </div>
 
                       <div style={{ fontSize: '0.85rem', marginBottom: '4px' }}>
-                        <strong>Estimated Demand:</strong>{' '}
+                        <strong>{t('map.estimatedDemand')}</strong>{' '}
                         <span style={{ color: z.category.color, fontWeight: 800 }}>
-                          {z.demand} rides
+                          {z.demand} {t('map.rides')}
                         </span>
                       </div>
 
                       <div style={{ fontSize: '0.76rem', color: '#475569', marginBottom: '4px' }}>
-                        <strong>Category:</strong> {z.category.label} ({z.category.description})
+                        <strong>{t('map.category')}</strong> {catInfo.label} ({catInfo.desc})
                       </div>
 
                       <div style={{ fontSize: '0.8rem', marginBottom: '8px', color: '#334155' }}>
-                        <strong>Approx. Distance:</strong> {z.distanceKm} km straight-line
+                        <strong>{t('map.approxDistance')}</strong> {z.distanceKm} km {t('map.straightLine')}
                       </div>
 
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -274,7 +300,7 @@ export default function DemandMap({
                           }}
                           onClick={() => onAddToCompare(z)}
                         >
-                          Add to Comparison
+                          {t('map.addToCompare')}
                         </button>
 
                         <button
@@ -291,7 +317,7 @@ export default function DemandMap({
                           }}
                           onClick={() => onSelectZoneAsStarting(z.zone)}
                         >
-                          Set as My Current Locality
+                          {t('map.setStarting')}
                         </button>
                       </div>
                     </div>
@@ -303,23 +329,23 @@ export default function DemandMap({
 
           {/* Sleek, Human-Crafted Demand Guide Legend */}
           <div className="map-legend-overlay">
-            <div className="legend-title">Demand Guide</div>
+            <div className="legend-title">{t('legend.title')}</div>
             <div className="legend-items-list">
               <div className="legend-item">
                 <span className="legend-swatch driver-pos" />
-                <span>Current Location</span>
+                <span>{t('legend.driverPos')}</span>
               </div>
               <div className="legend-item">
                 <span className="legend-swatch high" />
-                <span>High Demand</span>
+                <span>{t('legend.highDemand')}</span>
               </div>
               <div className="legend-item">
                 <span className="legend-swatch medium" />
-                <span>Moderate Demand</span>
+                <span>{t('legend.medDemand')}</span>
               </div>
               <div className="legend-item">
                 <span className="legend-swatch low" />
-                <span>Low Demand</span>
+                <span>{t('legend.lowDemand')}</span>
               </div>
             </div>
           </div>
