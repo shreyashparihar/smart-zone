@@ -1,0 +1,415 @@
+{
+  "source_file": "C:\\Users\\Shreyash\\OneDrive\\Desktop\\SmartZone_HCI_Project_Docs\\data\\raw\\mumbai_citywide_demand_synthetic.csv",
+  "source_raw_rows": 864,
+  "unique_zones_count": 48,
+  "unique_zones": [
+    "Airoli",
+    "Andheri",
+    "BKC",
+    "Bandra",
+    "Bandra Kurla Complex",
+    "Belapur",
+    "Bhandup",
+    "Borivali",
+    "Byculla",
+    "Chembur",
+    "Churchgate",
+    "Colaba",
+    "Dadar",
+    "Dahisar",
+    "Fort",
+    "Ghatkopar",
+    "Girgaon",
+    "Goregaon",
+    "Govandi",
+    "Jogeshwari",
+    "Kandivali",
+    "Khar",
+    "Kurla",
+    "Kurla East",
+    "Lower Parel",
+    "Mahim",
+    "Malad",
+    "Mankhurd",
+    "Marine Lines",
+    "Matunga",
+    "Mira Road",
+    "Mulund",
+    "Mumbai Central",
+    "Nalasopara",
+    "Nerul",
+    "Powai",
+    "Sanpada",
+    "Santacruz",
+    "Seawoods",
+    "Sion",
+    "Thane",
+    "Vasai",
+    "Vashi",
+    "Vikhroli",
+    "Vile Parle",
+    "Virar",
+    "Wadala",
+    "Worli"
+  ],
+  "chronological_split": {
+    "train_hours": [
+      6,
+      19
+    ],
+    "train_donor_periods": 14,
+    "holdout_hours": [
+      20,
+      23
+    ],
+    "holdout_real_periods": 4
+  },
+  "expanded_training": {
+    "total_rows": 50000,
+    "real_rows": 14,
+    "synthetic_rows": 49986,
+    "columns_count": 52,
+    "random_seed": 42,
+    "block_length": 3,
+    "training_csv_path": "C:\\Users\\Shreyash\\OneDrive\\Desktop\\SmartZone_HCI_Project_Docs\\data\\processed\\mumbai_demand_50000.csv",
+    "holdout_csv_path": "C:\\Users\\Shreyash\\OneDrive\\Desktop\\SmartZone_HCI_Project_Docs\\data\\processed\\mumbai_demand_test_real.csv"
+  },
+  "per_zone_summary": {
+    "Airoli": {
+      "donor_mean": 40.14,
+      "output_mean": 39.59,
+      "output_min": 27.4,
+      "output_max": 54.8,
+      "output_std": 8.5
+    },
+    "Andheri": {
+      "donor_mean": 63.64,
+      "output_mean": 62.77,
+      "output_min": 42.5,
+      "output_max": 87.0,
+      "output_std": 13.79
+    },
+    "BKC": {
+      "donor_mean": 66.14,
+      "output_mean": 65.24,
+      "output_min": 44.7,
+      "output_max": 91.3,
+      "output_std": 14.26
+    },
+    "Bandra": {
+      "donor_mean": 59.21,
+      "output_mean": 58.4,
+      "output_min": 40.4,
+      "output_max": 81.1,
+      "output_std": 12.75
+    },
+    "Bandra Kurla Complex": {
+      "donor_mean": 61.71,
+      "output_mean": 60.87,
+      "output_min": 41.8,
+      "output_max": 84.4,
+      "output_std": 13.22
+    },
+    "Belapur": {
+      "donor_mean": 42.64,
+      "output_mean": 42.07,
+      "output_min": 29.2,
+      "output_max": 57.5,
+      "output_std": 8.97
+    },
+    "Bhandup": {
+      "donor_mean": 36.64,
+      "output_mean": 36.12,
+      "output_min": 24.4,
+      "output_max": 50.4,
+      "output_std": 8.02
+    },
+    "Borivali": {
+      "donor_mean": 44.86,
+      "output_mean": 44.28,
+      "output_min": 29.8,
+      "output_max": 61.3,
+      "output_std": 9.77
+    },
+    "Byculla": {
+      "donor_mean": 35.43,
+      "output_mean": 34.95,
+      "output_min": 23.3,
+      "output_max": 48.5,
+      "output_std": 7.77
+    },
+    "Chembur": {
+      "donor_mean": 46.07,
+      "output_mean": 45.44,
+      "output_min": 30.4,
+      "output_max": 63.0,
+      "output_std": 10.02
+    },
+    "Churchgate": {
+      "donor_mean": 53.0,
+      "output_mean": 52.28,
+      "output_min": 35.7,
+      "output_max": 72.8,
+      "output_std": 11.54
+    },
+    "Colaba": {
+      "donor_mean": 44.86,
+      "output_mean": 44.26,
+      "output_min": 29.8,
+      "output_max": 61.3,
+      "output_std": 9.77
+    },
+    "Dadar": {
+      "donor_mean": 56.71,
+      "output_mean": 55.92,
+      "output_min": 37.8,
+      "output_max": 77.6,
+      "output_std": 12.26
+    },
+    "Dahisar": {
+      "donor_mean": 33.93,
+      "output_mean": 33.48,
+      "output_min": 22.8,
+      "output_max": 46.2,
+      "output_std": 7.29
+    },
+    "Fort": {
+      "donor_mean": 51.07,
+      "output_mean": 50.39,
+      "output_min": 34.8,
+      "output_max": 69.3,
+      "output_std": 10.98
+    },
+    "Ghatkopar": {
+      "donor_mean": 51.07,
+      "output_mean": 50.39,
+      "output_min": 33.9,
+      "output_max": 69.3,
+      "output_std": 10.98
+    },
+    "Girgaon": {
+      "donor_mean": 36.64,
+      "output_mean": 36.12,
+      "output_min": 24.3,
+      "output_max": 50.4,
+      "output_std": 8.02
+    },
+    "Goregaon": {
+      "donor_mean": 43.36,
+      "output_mean": 42.79,
+      "output_min": 29.3,
+      "output_max": 59.2,
+      "output_std": 9.29
+    },
+    "Govandi": {
+      "donor_mean": 32.21,
+      "output_mean": 31.76,
+      "output_min": 21.4,
+      "output_max": 44.1,
+      "output_std": 6.97
+    },
+    "Jogeshwari": {
+      "donor_mean": 40.14,
+      "output_mean": 39.59,
+      "output_min": 26.7,
+      "output_max": 54.7,
+      "output_std": 8.5
+    },
+    "Kandivali": {
+      "donor_mean": 41.64,
+      "output_mean": 41.07,
+      "output_min": 28.2,
+      "output_max": 56.8,
+      "output_std": 8.98
+    },
+    "Khar": {
+      "donor_mean": 44.86,
+      "output_mean": 44.27,
+      "output_min": 29.9,
+      "output_max": 60.9,
+      "output_std": 9.78
+    },
+    "Kurla": {
+      "donor_mean": 53.0,
+      "output_mean": 52.28,
+      "output_min": 35.2,
+      "output_max": 72.4,
+      "output_std": 11.54
+    },
+    "Kurla East": {
+      "donor_mean": 44.86,
+      "output_mean": 44.27,
+      "output_min": 29.8,
+      "output_max": 61.4,
+      "output_std": 9.77
+    },
+    "Lower Parel": {
+      "donor_mean": 55.5,
+      "output_mean": 54.76,
+      "output_min": 37.0,
+      "output_max": 75.9,
+      "output_std": 12.01
+    },
+    "Mahim": {
+      "donor_mean": 36.64,
+      "output_mean": 36.12,
+      "output_min": 24.4,
+      "output_max": 50.2,
+      "output_std": 8.02
+    },
+    "Malad": {
+      "donor_mean": 42.64,
+      "output_mean": 42.07,
+      "output_min": 29.0,
+      "output_max": 57.9,
+      "output_std": 8.98
+    },
+    "Mankhurd": {
+      "donor_mean": 28.5,
+      "output_mean": 28.11,
+      "output_min": 19.0,
+      "output_max": 39.2,
+      "output_std": 6.25
+    },
+    "Marine Lines": {
+      "donor_mean": 41.64,
+      "output_mean": 41.07,
+      "output_min": 28.0,
+      "output_max": 57.0,
+      "output_std": 8.97
+    },
+    "Matunga": {
+      "donor_mean": 36.14,
+      "output_mean": 35.65,
+      "output_min": 24.5,
+      "output_max": 49.5,
+      "output_std": 7.54
+    },
+    "Mira Road": {
+      "donor_mean": 32.93,
+      "output_mean": 32.48,
+      "output_min": 21.8,
+      "output_max": 45.1,
+      "output_std": 7.29
+    },
+    "Mulund": {
+      "donor_mean": 38.64,
+      "output_mean": 38.12,
+      "output_min": 26.4,
+      "output_max": 52.9,
+      "output_std": 8.02
+    },
+    "Mumbai Central": {
+      "donor_mean": 48.07,
+      "output_mean": 47.44,
+      "output_min": 32.8,
+      "output_max": 64.7,
+      "output_std": 10.01
+    },
+    "Nalasopara": {
+      "donor_mean": 22.57,
+      "output_mean": 22.27,
+      "output_min": 15.4,
+      "output_max": 30.5,
+      "output_std": 4.73
+    },
+    "Nerul": {
+      "donor_mean": 43.36,
+      "output_mean": 42.79,
+      "output_min": 29.2,
+      "output_max": 58.8,
+      "output_std": 9.3
+    },
+    "Powai": {
+      "donor_mean": 47.07,
+      "output_mean": 46.44,
+      "output_min": 31.7,
+      "output_max": 64.3,
+      "output_std": 10.02
+    },
+    "Sanpada": {
+      "donor_mean": 37.64,
+      "output_mean": 37.12,
+      "output_min": 25.4,
+      "output_max": 51.6,
+      "output_std": 8.02
+    },
+    "Santacruz": {
+      "donor_mean": 49.57,
+      "output_mean": 48.91,
+      "output_min": 33.3,
+      "output_max": 67.8,
+      "output_std": 10.5
+    },
+    "Seawoods": {
+      "donor_mean": 38.64,
+      "output_mean": 38.13,
+      "output_min": 26.6,
+      "output_max": 52.7,
+      "output_std": 8.02
+    },
+    "Sion": {
+      "donor_mean": 46.07,
+      "output_mean": 45.44,
+      "output_min": 30.9,
+      "output_max": 63.0,
+      "output_std": 10.02
+    },
+    "Thane": {
+      "donor_mean": 47.07,
+      "output_mean": 46.44,
+      "output_min": 31.7,
+      "output_max": 64.2,
+      "output_std": 10.02
+    },
+    "Vasai": {
+      "donor_mean": 26.0,
+      "output_mean": 25.64,
+      "output_min": 16.9,
+      "output_max": 35.7,
+      "output_std": 5.77
+    },
+    "Vashi": {
+      "donor_mean": 47.07,
+      "output_mean": 46.45,
+      "output_min": 31.8,
+      "output_max": 63.8,
+      "output_std": 10.02
+    },
+    "Vikhroli": {
+      "donor_mean": 38.64,
+      "output_mean": 38.12,
+      "output_min": 26.7,
+      "output_max": 52.6,
+      "output_std": 8.02
+    },
+    "Vile Parle": {
+      "donor_mean": 51.07,
+      "output_mean": 50.39,
+      "output_min": 34.3,
+      "output_max": 69.1,
+      "output_std": 10.98
+    },
+    "Virar": {
+      "donor_mean": 21.29,
+      "output_mean": 20.97,
+      "output_min": 14.6,
+      "output_max": 29.5,
+      "output_std": 4.51
+    },
+    "Wadala": {
+      "donor_mean": 37.64,
+      "output_mean": 37.12,
+      "output_min": 25.6,
+      "output_max": 51.3,
+      "output_std": 8.02
+    },
+    "Worli": {
+      "donor_mean": 49.57,
+      "output_mean": 48.92,
+      "output_min": 33.8,
+      "output_max": 67.5,
+      "output_std": 10.5
+    }
+  }
+}

@@ -22,6 +22,7 @@ from backend.database import (
     get_all_feedback,
     get_feedback_summary,
 )
+from ml.demand_predictor import DemandPredictor
 
 # Load supported zones from dataset to validate submissions
 CSV_PATH = Path(__file__).parent.parent / "data" / "mumbai_citywide_demand_synthetic.csv"
@@ -46,10 +47,17 @@ ALLOWED_RIDE_COUNTS = {
 }
 
 app = FastAPI(
-    title="SmartZone Mumbai Feedback API",
-    description="HCI Decision-Support Cab Driver Feedback Storage (Evaluation Only)",
-    version="1.0.0",
+    title="SmartZone Mumbai Demand Forecasting & Feedback API",
+    description="HCI Decision-Support Cab Driver Demand Forecasting (XGBoost) and Evaluation Feedback",
+    version="2.0.0",
 )
+
+# Global predictor instance
+predictor: Optional[DemandPredictor] = None
+try:
+    predictor = DemandPredictor.get_instance()
+except Exception as e:
+    predictor = None
 
 # Enable CORS for frontend dev server
 app.add_middleware(
@@ -63,7 +71,29 @@ app.add_middleware(
 
 @app.on_event("startup")
 def on_startup():
+    global predictor
     init_db()
+    if predictor is None:
+        try:
+            predictor = DemandPredictor.get_instance()
+        except Exception as e:
+            print(f"[WARN] DemandPredictor could not be initialized at startup: {e}")
+            predictor = None
+
+
+class PredictionRequest(BaseModel):
+    hour: int = Field(..., ge=6, le=23, description="Target planning hour (6-23)")
+    current_zone: str = Field(..., description="Driver's starting locality")
+    top_n: Optional[int] = Field(10, ge=1, le=48, description="Number of recommendations to return")
+
+    @field_validator("current_zone")
+    def validate_zone(cls, v: str) -> str:
+        clean = v.strip()
+        if clean not in VALID_ZONES:
+            raise ValueError(
+                f"Unsupported locality '{clean}'. Must be one of the 48 supported Mumbai zones."
+            )
+        return clean
 
 
 class FeedbackCreate(BaseModel):
@@ -106,10 +136,93 @@ class FeedbackResponse(BaseModel):
 def health_check():
     return {
         "status": "healthy",
-        "service": "SmartZone Mumbai Feedback Backend",
+        "service": "SmartZone Mumbai API",
         "supported_zones_count": len(VALID_ZONES),
         "online_learning_enabled": False,  # Explicit guardrail
+        "ml_model_loaded": predictor is not None and predictor.loaded,
+        "ml_model_type": "XGBRegressor" if predictor and predictor.loaded else "not_loaded",
     }
+
+
+@app.get("/api/model/info")
+def get_model_info():
+    """Returns metadata and evaluation metrics for the active XGBoost model."""
+    if not predictor or not predictor.loaded:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="XGBoost model is not loaded. Train the model using `python scripts/train_demand_model.py`."
+        )
+    return {
+        "status": "success",
+        "model_type": "XGBRegressor",
+        "version": predictor.version,
+        "features_count": len(predictor.feature_names),
+        "features": predictor.feature_names,
+        "zones_count": len(predictor.zone_names),
+        "zones": predictor.zone_names,
+        "metrics": predictor.metrics,
+        "guardrail_note": "Evaluated against chronologically held-out observations. Synthetic volume does not replace real ride data.",
+    }
+
+
+@app.get("/api/predict")
+def predict_get(
+    hour: int = 17,
+    current_zone: str = "Dadar",
+    top_n: int = 10,
+):
+    """GET endpoint for XGBoost next-hour demand predictions across all 48 zones."""
+    global predictor
+    if predictor is None or not predictor.loaded:
+        try:
+            predictor = DemandPredictor.get_instance()
+        except Exception as e:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail=f"XGBoost demand prediction model unavailable: {e}"
+            )
+
+    try:
+        return predictor.predict_all_zones(
+            hour=hour,
+            current_zone=current_zone,
+            top_n=top_n,
+        )
+    except ValueError as ve:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(ve))
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Inference pipeline error: {e}"
+        )
+
+
+@app.post("/api/predict")
+def predict_post(payload: PredictionRequest):
+    """POST endpoint for XGBoost next-hour demand predictions across all 48 zones."""
+    global predictor
+    if predictor is None or not predictor.loaded:
+        try:
+            predictor = DemandPredictor.get_instance()
+        except Exception as e:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail=f"XGBoost demand prediction model unavailable: {e}"
+            )
+
+    try:
+        return predictor.predict_all_zones(
+            hour=payload.hour,
+            current_zone=payload.current_zone,
+            top_n=payload.top_n or 10,
+        )
+    except ValueError as ve:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(ve))
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Inference pipeline error: {e}"
+        )
 
 
 @app.post("/api/feedback", response_model=FeedbackResponse, status_code=status.HTTP_201_CREATED)

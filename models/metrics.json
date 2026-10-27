@@ -1,0 +1,254 @@
+{
+  "overall": {
+    "xgb_mae": 12.9597,
+    "xgb_rmse": 15.9394,
+    "baseline_mae": 7.5052,
+    "baseline_rmse": 12.7433,
+    "mae_improvement_pct": -72.68,
+    "rmse_improvement_pct": -25.08,
+    "test_observations_count": 192,
+    "training_examples_count": 1600176
+  },
+  "per_zone": {
+    "Airoli": {
+      "baseline_mae": 7.0,
+      "xgb_mae": 13.631,
+      "xgb_rmse": 15.826
+    },
+    "Andheri": {
+      "baseline_mae": 11.0,
+      "xgb_mae": 14.796,
+      "xgb_rmse": 20.004
+    },
+    "BKC": {
+      "baseline_mae": 11.5,
+      "xgb_mae": 16.588,
+      "xgb_rmse": 21.54
+    },
+    "Bandra": {
+      "baseline_mae": 10.25,
+      "xgb_mae": 12.4,
+      "xgb_rmse": 17.321
+    },
+    "Bandra Kurla Complex": {
+      "baseline_mae": 10.75,
+      "xgb_mae": 13.132,
+      "xgb_rmse": 18.532
+    },
+    "Belapur": {
+      "baseline_mae": 7.25,
+      "xgb_mae": 12.429,
+      "xgb_rmse": 14.613
+    },
+    "Bhandup": {
+      "baseline_mae": 6.5,
+      "xgb_mae": 14.65,
+      "xgb_rmse": 17.089
+    },
+    "Borivali": {
+      "baseline_mae": 7.75,
+      "xgb_mae": 12.534,
+      "xgb_rmse": 15.088
+    },
+    "Byculla": {
+      "baseline_mae": 6.0,
+      "xgb_mae": 14.403,
+      "xgb_rmse": 16.702
+    },
+    "Chembur": {
+      "baseline_mae": 8.0,
+      "xgb_mae": 12.347,
+      "xgb_rmse": 15.308
+    },
+    "Churchgate": {
+      "baseline_mae": 9.25,
+      "xgb_mae": 12.623,
+      "xgb_rmse": 16.588
+    },
+    "Colaba": {
+      "baseline_mae": 7.75,
+      "xgb_mae": 12.531,
+      "xgb_rmse": 15.16
+    },
+    "Dadar": {
+      "baseline_mae": 10.0,
+      "xgb_mae": 12.465,
+      "xgb_rmse": 16.937
+    },
+    "Dahisar": {
+      "baseline_mae": 5.75,
+      "xgb_mae": 13.683,
+      "xgb_rmse": 15.858
+    },
+    "Fort": {
+      "baseline_mae": 8.75,
+      "xgb_mae": 11.413,
+      "xgb_rmse": 15.22
+    },
+    "Ghatkopar": {
+      "baseline_mae": 8.75,
+      "xgb_mae": 11.422,
+      "xgb_rmse": 15.199
+    },
+    "Girgaon": {
+      "baseline_mae": 6.5,
+      "xgb_mae": 14.788,
+      "xgb_rmse": 17.197
+    },
+    "Goregaon": {
+      "baseline_mae": 7.5,
+      "xgb_mae": 12.91,
+      "xgb_rmse": 15.209
+    },
+    "Govandi": {
+      "baseline_mae": 5.5,
+      "xgb_mae": 13.601,
+      "xgb_rmse": 15.738
+    },
+    "Jogeshwari": {
+      "baseline_mae": 7.0,
+      "xgb_mae": 13.761,
+      "xgb_rmse": 15.968
+    },
+    "Kandivali": {
+      "baseline_mae": 7.25,
+      "xgb_mae": 13.088,
+      "xgb_rmse": 15.345
+    },
+    "Khar": {
+      "baseline_mae": 7.75,
+      "xgb_mae": 12.663,
+      "xgb_rmse": 15.336
+    },
+    "Kurla": {
+      "baseline_mae": 9.25,
+      "xgb_mae": 12.559,
+      "xgb_rmse": 16.569
+    },
+    "Kurla East": {
+      "baseline_mae": 7.75,
+      "xgb_mae": 12.623,
+      "xgb_rmse": 15.35
+    },
+    "Lower Parel": {
+      "baseline_mae": 9.5,
+      "xgb_mae": 11.948,
+      "xgb_rmse": 16.484
+    },
+    "Mahim": {
+      "baseline_mae": 6.5,
+      "xgb_mae": 14.867,
+      "xgb_rmse": 17.278
+    },
+    "Malad": {
+      "baseline_mae": 7.25,
+      "xgb_mae": 12.461,
+      "xgb_rmse": 14.577
+    },
+    "Mankhurd": {
+      "baseline_mae": 5.0,
+      "xgb_mae": 13.575,
+      "xgb_rmse": 15.624
+    },
+    "Marine Lines": {
+      "baseline_mae": 7.25,
+      "xgb_mae": 13.133,
+      "xgb_rmse": 15.39
+    },
+    "Matunga": {
+      "baseline_mae": 6.25,
+      "xgb_mae": 14.47,
+      "xgb_rmse": 16.771
+    },
+    "Mira Road": {
+      "baseline_mae": 5.75,
+      "xgb_mae": 14.023,
+      "xgb_rmse": 16.179
+    },
+    "Mulund": {
+      "baseline_mae": 6.5,
+      "xgb_mae": 13.985,
+      "xgb_rmse": 16.172
+    },
+    "Mumbai Central": {
+      "baseline_mae": 8.25,
+      "xgb_mae": 11.763,
+      "xgb_rmse": 14.559
+    },
+    "Nalasopara": {
+      "baseline_mae": 3.75,
+      "xgb_mae": 10.129,
+      "xgb_rmse": 11.71
+    },
+    "Nerul": {
+      "baseline_mae": 7.5,
+      "xgb_mae": 12.893,
+      "xgb_rmse": 15.249
+    },
+    "Powai": {
+      "baseline_mae": 8.0,
+      "xgb_mae": 11.848,
+      "xgb_rmse": 14.876
+    },
+    "Sanpada": {
+      "baseline_mae": 6.5,
+      "xgb_mae": 14.468,
+      "xgb_rmse": 16.913
+    },
+    "Santacruz": {
+      "baseline_mae": 8.5,
+      "xgb_mae": 11.458,
+      "xgb_rmse": 15.023
+    },
+    "Seawoods": {
+      "baseline_mae": 6.5,
+      "xgb_mae": 14.037,
+      "xgb_rmse": 16.227
+    },
+    "Sion": {
+      "baseline_mae": 8.0,
+      "xgb_mae": 12.345,
+      "xgb_rmse": 15.277
+    },
+    "Thane": {
+      "baseline_mae": 8.0,
+      "xgb_mae": 11.953,
+      "xgb_rmse": 14.902
+    },
+    "Vasai": {
+      "baseline_mae": 4.5,
+      "xgb_mae": 12.394,
+      "xgb_rmse": 14.327
+    },
+    "Vashi": {
+      "baseline_mae": 8.0,
+      "xgb_mae": 11.781,
+      "xgb_rmse": 14.83
+    },
+    "Vikhroli": {
+      "baseline_mae": 6.5,
+      "xgb_mae": 14.111,
+      "xgb_rmse": 16.414
+    },
+    "Vile Parle": {
+      "baseline_mae": 8.75,
+      "xgb_mae": 11.204,
+      "xgb_rmse": 15.131
+    },
+    "Virar": {
+      "baseline_mae": 3.75,
+      "xgb_mae": 10.297,
+      "xgb_rmse": 11.853
+    },
+    "Wadala": {
+      "baseline_mae": 6.5,
+      "xgb_mae": 14.548,
+      "xgb_rmse": 16.932
+    },
+    "Worli": {
+      "baseline_mae": 8.5,
+      "xgb_mae": 11.333,
+      "xgb_rmse": 14.884
+    }
+  }
+}

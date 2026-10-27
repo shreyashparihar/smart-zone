@@ -135,6 +135,21 @@ export function computeHourRelativeThresholds(hourRecords) {
   return { min, max, t1, t2, classify };
 }
 
+export const API_BASE_URL = 'http://127.0.0.1:8000';
+
+/**
+ * Requests next-period ML demand predictions from the FastAPI XGBoost service.
+ * Returns predictions for all 48 zones and ranked recommendations.
+ */
+export async function fetchModelPredictions(hour, currentZone) {
+  const url = `${API_BASE_URL}/api/predict?hour=${encodeURIComponent(hour)}&current_zone=${encodeURIComponent(currentZone)}&top_n=10`;
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Model API request failed: HTTP ${response.status}`);
+  }
+  return await response.json();
+}
+
 /**
  * Fetches the prepared dataset JSON from public assets.
  */

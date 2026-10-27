@@ -83,24 +83,48 @@ SmartZone_HCI_Project_Docs/
 python scripts/audit_dataset.py
 ```
 
-### Running the Frontend UI (Phase 2, 4 & 5)
+### XGBoost Demand Forecasting Pipeline (Upgrade)
+
+#### 1. Generating the 50,000-Row Expanded Training Dataset
+Expands the verified 48-zone dataset into exactly 50,000 data rows using contiguous block-bootstrap resampling from the training donor partition (hours 6–19), preserving cross-zone correlations and keeping hours 20–23 as an untouched real evaluation holdout:
 ```powershell
-# Navigate to frontend and install dependencies
+python scripts/generate_synthetic_demand.py --target-rows 50000 --seed 42 --block-length 3
+```
+- **Output Training CSV:** `data/processed/mumbai_demand_50000.csv` (50,000 rows × 52 columns)
+- **Output Real Holdout CSV:** `data/processed/mumbai_demand_test_real.csv` (Hours 20–23)
+- **Audit Report:** `data/processed/generation_report.json`
+
+#### 2. Training the XGBoost Regressor & Chronological Evaluation
+Transforms the expanded training dataset into leak-free long-format time series sequences, trains an `XGBRegressor`, and evaluates against an untouched chronological persistence baseline on real holdout records:
+```powershell
+python scripts/train_demand_model.py --seed 42
+```
+- **Model Package:** `models/xgboost_demand_model.joblib`
+- **Model Metadata:** `models/model_metadata.json`
+- **Evaluation Metrics Report:** `models/metrics.json`
+
+**Evaluation Summary on Real Holdout (Hours 20–23, 192 Observations):**
+- **Persistence Baseline (Lag-1):** MAE = `7.505`, RMSE = `12.743`
+- **XGBoost Regressor:** MAE = `12.960`, RMSE = `15.939`
+- *Methodological Limitation Note:* Synthetic bootstrap expansion adds volume for algorithmic scaling and gradient boosting training, but does not manufacture new empirical evidence or ground-truth passenger behavior. The persistence baseline remains competitive in late-night hours where synthetic demand profiles are relatively static.
+
+#### 3. Serving the API Backend with ML Predictions
+```powershell
+# Start FastAPI backend (serves /api/predict, /api/model/info, and /api/feedback)
+uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
+```
+- `GET /api/predict?hour=17&current_zone=Dadar&top_n=10`: Returns next-hour predictions for all 48 zones and ranked destinations.
+- `GET /api/model/info`: Returns model hyperparameters, features, and evaluation metrics.
+- `GET /api/health`: Health status and ML engine availability.
+
+### Running the Frontend UI
+```powershell
+# Navigate to frontend and start Vite development server
 cd frontend
 npm install
-
-# Start Vite development server
 npm run dev
 ```
-
-The application will launch at `http://127.0.0.1:5173/`.
-
-### Running the Feedback Backend API (Phase 6)
-```powershell
-# Start FastAPI backend server
-uvicorn backend.main:app --host 127.0.0.1 --port 8000
-```
-API Documentation will be available at `http://127.0.0.1:8000/docs`.
+The frontend automatically fetches live XGBoost model predictions from `http://127.0.0.1:8000/api/predict` when the backend is active, and provides graceful offline fallback to the baseline dataset if the backend is paused.
 
 ### Reviewing & Exporting Anonymized Feedback (Phase 6)
 ```powershell
@@ -108,29 +132,9 @@ python scripts/export_feedback.py
 ```
 Outputs console breakdown and exports records to `data/feedback_export.csv`.
 
-### Preparing Demand Data for Frontend (Phase 3)
+### Running Automated Unit & Integration Tests (37 Tests)
 ```powershell
-python scripts/prepare_demand_data.py data/mumbai_citywide_demand_synthetic.csv
-```
-**Output Locations:**
-- Cleaned JSON (repo root data): `data/mumbai_demand_processed.json`
-- Cleaned JSON (frontend public assets): `frontend/public/data/mumbai_demand_processed.json`
-
-### Running Automated Unit Tests (Phase 3, 4, 5 & 6)
-```powershell
-# Phase 3 data preparation tests
-python -m unittest tests/test_prepare_demand_data.py
-
-# Phase 4 data binding and hourly reactivity tests
-python -m unittest tests/test_phase4_data_binding.py
-
-# Phase 5 distance-aware ranking and trade-off tests
-python -m unittest tests/test_ranking.py
-
-# Phase 6 feedback API and SQLite persistence tests
-python -m unittest tests/test_feedback.py
-
-# All tests discover command (26 tests)
+# Run the complete test suite (pipeline, API, ranking, data binding, and feedback)
 python -m unittest discover tests
 ```
 
